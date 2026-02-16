@@ -1,0 +1,29 @@
+{
+  "name": "soundscope",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.7.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api -c green,blue \"pnpm --filter @soundscope/web dev\" \"pnpm --filter @soundscope/api dev\"",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "contracts": "pnpm --filter @soundscope/contracts check",
+    "schema:check": "pnpm --filter @soundscope/contracts test",
+    "security:check": "node scripts/security-check.mjs",
+    "check:ci": "pnpm lint && pnpm typecheck && pnpm test && pnpm contracts && pnpm security:check"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.43.0",
+    "@typescript-eslint/parser": "^8.43.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.37.0",
+    "tsx": "^4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

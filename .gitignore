@@ -2,18 +2,23 @@
 
 # dependencies
 /node_modules
+**/node_modules
 /.pnp
 .pnp.js
 
 # testing
 /coverage
+**/coverage
+**/.vite
 
 # next.js
 /.next/
+**/.next/
 /out/
 
 # production
 /build
+**/dist/
 
 # misc
 .DS_Store
@@ -33,4 +38,11 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+**/*.tsbuildinfo
 next-env.d.ts
+
+# AI agents
+_bmad/
+.claude/
+.cursor/
+.gemini/

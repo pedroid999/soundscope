@@ -1,0 +1,87 @@
+# generated: 2026-02-15
+# project: soundscope
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: /Users/pedro.nieto/Documents/spec-driven-dev/repos/soundscope/_bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-02-15
+project: soundscope
+project_key: NOKEY
+tracking_system: file-system
+story_location: /Users/pedro.nieto/Documents/spec-driven-dev/repos/soundscope/_bmad-output/implementation-artifacts
+
+development_status:
+  epic-1: in-progress
+  1-1-initialize-product-foundations-for-secure-spotify-integration: done
+  1-2-connect-spotify-and-create-a-secure-user-session: done
+  1-3-maintain-session-continuity-with-token-refresh: backlog
+  1-4-disconnect-and-reconnect-account-access-safely: backlog
+  1-5-retrieve-listening-data-with-freshness-and-completeness-signals: backlog
+  1-6-refresh-analytics-and-gracefully-handle-upstream-degradation: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-deliver-monthly-wrapped-summary-entry: backlog
+  2-2-show-ranked-top-tracks-and-top-artists: backlog
+  2-3-provide-genre-and-mood-insight-modules: backlog
+  2-4-generate-and-display-monthly-narrative-summary: backlog
+  2-5-surface-perception-versus-reality-reveal: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-save-monthly-snapshot-reliably: backlog
+  3-2-browse-snapshot-history-by-period: backlog
+  3-3-select-two-snapshots-for-comparison: backlog
+  3-4-render-directional-delta-comparison-results: backlog
+  3-5-preserve-longitudinal-snapshot-integrity-and-storytelling-basis: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-explore-multi-period-trend-views: backlog
+  4-2-provide-deeper-analytics-drill-downs: backlog
+  4-3-explain-why-patterns-are-shifting: backlog
+  4-4-deliver-personalized-next-step-guidance: backlog
+  4-5-enable-conversational-insight-queries: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-show-clear-in-product-guidance-for-degraded-states: backlog
+  5-2-provide-support-diagnostics-for-user-reported-issues: backlog
+  5-3-expose-service-health-monitoring-for-operations: backlog
+  5-4-enable-incident-response-actions-for-upstream-degradation: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-publish-stable-internal-analytics-contracts: backlog
+  6-2-provide-integration-access-pattern-for-growth-features: backlog
+  6-3-enable-future-social-sharing-data-surface: backlog
+  epic-6-retrospective: optional

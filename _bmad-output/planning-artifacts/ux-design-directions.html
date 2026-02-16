@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SoundScope UX Design Directions</title>
+  <style>
+    :root {
+      --bg: #16161d;
+      --surface: #1f1f28;
+      --surface-2: #2a2a37;
+      --text: #dcd7ba;
+      --muted: #c8c093;
+      --primary: #7e9cd8;
+      --secondary: #7fb4ca;
+      --success: #98bb6c;
+      --warn: #c0a36e;
+      --error: #c34043;
+      --ring: #7aa89f;
+      --radius: 14px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      background: radial-gradient(circle at 10% -10%, #2b3147 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: "Sora", "IBM Plex Sans", system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+    .wrap {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-2) 80px;
+    }
+    .top {
+      display: grid;
+      gap: var(--space-2);
+      margin-bottom: var(--space-3);
+    }
+    .title { font-size: clamp(1.8rem, 2vw + 1rem, 2.7rem); }
+    .subtitle { color: var(--muted); max-width: 70ch; }
+    .hint { color: var(--secondary); font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      margin-top: var(--space-1);
+    }
+    .pill {
+      border: 1px solid #3a4054;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      color: var(--text);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px #7e9cd840;
+    }
+
+    .compare {
+      margin: var(--space-3) 0;
+      border: 1px solid #373a4b;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #202230 0%, #191a23 100%);
+      padding: var(--space-2);
+    }
+    .compare h3 { margin-bottom: 6px; font-size: 1rem; }
+    .compare p { margin: 0 0 var(--space-2); color: var(--muted); font-size: 0.9rem; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      min-height: 180px;
+    }
+    .compare-slot {
+      border: 1px dashed #424760;
+      border-radius: 12px;
+      padding: var(--space-2);
+      color: #a7a28b;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-2);
+    }
+    .card {
+      border: 1px solid #383c51;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #232534 0%, #1a1b25 100%);
+      padding: var(--space-2);
+      display: grid;
+      gap: 14px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+    }
+    .card.selected {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 2px #7aa89f44;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      color: #e1dcc0;
+      border: 1px solid #4a4f66;
+      border-radius: 999px;
+      padding: 3px 9px;
+      background: #252837;
+    }
+    .btn {
+      border: 1px solid #485071;
+      border-radius: 10px;
+      background: #1c2235;
+      color: var(--text);
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); }
+
+    .meta { color: var(--muted); font-size: 0.85rem; min-height: 36px; }
+    .preview {
+      border: 1px solid #3b4158;
+      border-radius: 12px;
+      background: #12141c;
+      padding: 12px;
+      min-height: 210px;
+      display: grid;
+      gap: 10px;
+    }
+    .bar { height: 8px; border-radius: 999px; background: #2c3141; overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: #2a3044;
+      color: #d2cdb2;
+      border: 1px solid #404761;
+    }
+    .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tile {
+      border: 1px solid #3d445b;
+      border-radius: 10px;
+      background: #1d2130;
+      padding: 8px;
+      min-height: 56px;
+    }
+    .tile strong { font-size: 0.85rem; display: block; }
+    .tile small { color: var(--muted); font-size: 0.75rem; }
+    .footer-note {
+      margin-top: var(--space-3);
+      color: #bdb89e;
+      font-size: 0.85rem;
+      border-top: 1px solid #363b4e;
+      padding-top: var(--space-2);
+    }
+
+    @media (max-width: 780px) {
+      .compare-grid { grid-template-columns: 1fr; }
+      .wrap { padding: var(--space-3) var(--space-2) 40px; }
+      .preview { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="top">
+      <h1 class="title">SoundScope Design Direction Showcase</h1>
+      <p class="subtitle">
+        8 mobile-first directions based on your Kanagawa theme, speed-first UX, and the core Wrapped reveal loop.
+        Use filters and compare mode to narrow down the strongest direction.
+      </p>
+      <p class="hint">Evaluation focus: layout intuitiveness, interaction style, visual weight, and trust clarity.</p>
+      <div class="controls" id="filters">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="minimal">Minimal</button>
+        <button class="pill" data-filter="guided">Guided</button>
+        <button class="pill" data-filter="data-dense">Data Dense</button>
+        <button class="pill" data-filter="playful">Playful</button>
+      </div>
+    </section>
+
+    <section class="compare">
+      <h3>Compare Panel</h3>
+      <p>Select up to two directions to compare side-by-side.</p>
+      <div class="compare-grid" id="compareGrid">
+        <div class="compare-slot">Select direction 1</div>
+        <div class="compare-slot">Select direction 2</div>
+      </div>
+    </section>
+
+    <section class="grid" id="directions">
+      <article class="card" data-id="D1" data-tags="minimal guided">
+        <div class="card-top">
+          <span class="badge">D1 Minimal Spotlight</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Large first insight card, near-zero clutter, one primary action.</p>
+        <div class="preview">
+          <strong>Perception Gap</strong>
+          <div class="bar"><span style="width:76%"></span></div>
+          <div class="chip-row"><span class="chip">Quick Scan</span><span class="chip">One Tap</span></div>
+          <div class="tile"><strong>Surprise: Acoustic +31%</strong><small>You played more calm tracks than expected</small></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D2" data-tags="guided">
+        <div class="card-top">
+          <span class="badge">D2 Guided Ritual</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Step-by-step reveal from “what happened” to “what next.”</p>
+        <div class="preview">
+          <strong>Tonight's Wrapped</strong>
+          <div class="tile"><strong>1. Reality Check</strong><small>Jazz is your top actual genre</small></div>
+          <div class="tile"><strong>2. Why It Matters</strong><small>Late-night sessions increased +18%</small></div>
+          <div class="tile"><strong>3. Next Listen</strong><small>Try mellow fusion starter list</small></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D3" data-tags="data-dense">
+        <div class="card-top">
+          <span class="badge">D3 Analytics Grid</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Compact multi-metric dashboard for power users.</p>
+        <div class="preview">
+          <div class="cols-2">
+            <div class="tile"><strong>Energy 63</strong><small>+8%</small></div>
+            <div class="tile"><strong>Valence 41</strong><small>-3%</small></div>
+            <div class="tile"><strong>Top Artist</strong><small>Khruangbin</small></div>
+            <div class="tile"><strong>Top Mood</strong><small>Reflective</small></div>
+          </div>
+          <div class="bar"><span style="width:58%"></span></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D4" data-tags="playful guided">
+        <div class="card-top">
+          <span class="badge">D4 Story Carousel</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Swipeable full-width stories; emotional and shareable.</p>
+        <div class="preview">
+          <strong>Slide 1/4</strong>
+          <div class="tile"><strong>"You thought: alt rock month"</strong><small>Actual: Lo-fi and jazz dominated</small></div>
+          <div class="bar"><span style="width:24%"></span></div>
+          <div class="chip-row"><span class="chip">Swipe</span><span class="chip">Story Mode</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D5" data-tags="guided minimal">
+        <div class="card-top">
+          <span class="badge">D5 Guide-First Feed</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Recommendation-led feed anchored in behavior evidence.</p>
+        <div class="preview">
+          <div class="tile"><strong>Play this next</strong><small>Acoustic night drive (confidence: high)</small></div>
+          <div class="tile"><strong>Because</strong><small>Late-night calm tempo pattern detected</small></div>
+          <div class="chip-row"><span class="chip">Confidence Label</span><span class="chip">Explainable</span></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D6" data-tags="data-dense guided">
+        <div class="card-top">
+          <span class="badge">D6 Compare Split</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Two-month split layout with directional deltas.</p>
+        <div class="preview">
+          <div class="cols-2">
+            <div class="tile"><strong>Jan</strong><small>Acoustic 28%</small></div>
+            <div class="tile"><strong>Feb</strong><small>Acoustic 37%</small></div>
+          </div>
+          <div class="tile"><strong>Delta</strong><small style="color:#98bb6c">+9% calm listening</small></div>
+          <div class="bar"><span style="width:69%"></span></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D7" data-tags="minimal data-dense">
+        <div class="card-top">
+          <span class="badge">D7 Ledger Minimal</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Text-forward, ultra-fast, list-centric insight mode.</p>
+        <div class="preview">
+          <div class="tile"><strong>#1 Artist</strong><small>Nujabes</small></div>
+          <div class="tile"><strong>#1 Genre Shift</strong><small>Jazz +11%</small></div>
+          <div class="tile"><strong>#1 Suggestion</strong><small>Midnight instrumental set</small></div>
+        </div>
+      </article>
+
+      <article class="card" data-id="D8" data-tags="guided playful">
+        <div class="card-top">
+          <span class="badge">D8 Hybrid Pulse</span>
+          <button class="btn select-btn">Select</button>
+        </div>
+        <p class="meta">Balanced reveal + action model; likely MVP baseline candidate.</p>
+        <div class="preview">
+          <div class="tile"><strong>Reality Gap</strong><small>You overestimated high-energy tracks</small></div>
+          <div class="cols-2">
+            <div class="tile"><strong>Save Snapshot</strong><small>One tap</small></div>
+            <div class="tile"><strong>Try Next</strong><small>Curated calm set</small></div>
+          </div>
+          <div class="bar"><span style="width:81%"></span></div>
+        </div>
+      </article>
+    </section>
+
+    <p class="footer-note">
+      Recommended default for SoundScope MVP: <strong>D8 Hybrid Pulse</strong> with D2's guided reveal flow and D6's compare block.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const pills = Array.from(document.querySelectorAll(".pill"));
+      const compareGrid = document.getElementById("compareGrid");
+      let selected = [];
+      let activeFilter = "all";
+
+      function cardMarkup(card) {
+        const badge = card.querySelector(".badge").textContent;
+        const meta = card.querySelector(".meta").textContent;
+        return (
+          '<div class="compare-slot" style="place-items:start;text-align:left;background:#181a24;border-style:solid;">' +
+          '<strong style="display:block;margin-bottom:6px;color:#dcd7ba;">' + badge + '</strong>' +
+          '<span style="color:#c8c093;font-size:0.86rem;">' + meta + '</span>' +
+          '</div>'
+        );
+      }
+
+      function renderCompare() {
+        const slots = [selected[0], selected[1]].map((id, i) => {
+          if (!id) return '<div class="compare-slot">Select direction ' + (i + 1) + "</div>";
+          const card = cards.find(c => c.dataset.id === id);
+          return cardMarkup(card);
+        });
+        compareGrid.innerHTML = slots.join("");
+      }
+
+      function applyFilter() {
+        cards.forEach(card => {
+          const show = activeFilter === "all" || card.dataset.tags.includes(activeFilter);
+          card.style.display = show ? "" : "none";
+        });
+      }
+
+      function syncSelectionUI() {
+        cards.forEach(card => {
+          const on = selected.includes(card.dataset.id);
+          card.classList.toggle("selected", on);
+          card.querySelector(".select-btn").textContent = on ? "Selected" : "Select";
+        });
+      }
+
+      cards.forEach(card => {
+        card.querySelector(".select-btn").addEventListener("click", () => {
+          const id = card.dataset.id;
+          if (selected.includes(id)) selected = selected.filter(v => v !== id);
+          else if (selected.length < 2) selected.push(id);
+          else selected = [selected[1], id];
+          syncSelectionUI();
+          renderCompare();
+        });
+      });
+
+      pills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          activeFilter = pill.dataset.filter;
+          pills.forEach(p => p.classList.toggle("active", p === pill));
+          applyFilter();
+        });
+      });
+
+      applyFilter();
+      syncSelectionUI();
+      renderCompare();
+    })();
+  </script>
+</body>
+</html>
